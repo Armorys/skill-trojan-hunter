@@ -1,6 +1,8 @@
 <div align="center">
 
-# 🕵️ Skill Trojan Hunter · 技能木马猎手
+<img src="assets/logo.png" alt="Skill Trojan Hunter — the hunter eye" width="180">
+
+# Skill Trojan Hunter · 技能木马猎手
 
 **Discover agent skills. Audit them for malware. Install only what earns trust.**
 
