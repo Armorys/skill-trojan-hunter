@@ -8,7 +8,7 @@
 
 # Skill Trojan Hunter · 技能木马猎手
 
-**Discover agent skills. Audit them for malware. Install only what earns trust.**
+**Audit agent skills for malware. Install only what earns trust.**
 
 [![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/Armorys/skill-trojan-hunter/releases)
 [![Python](https://img.shields.io/badge/python-%E2%89%A53.9-blue.svg)](https://www.python.org/)
