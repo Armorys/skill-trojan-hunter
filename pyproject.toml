@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skill-trojan-hunter"
+version = "1.0.0"
+description = "Security-first discovery and malware auditing for AI agent skills"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+keywords = ["ai-agent", "agent-skills", "security", "malware-scanner", "prompt-injection"]
+
+[project.scripts]
+skill-trojan-hunter = "skill_trojan_hunter.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

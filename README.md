@@ -1,2 +1,89 @@
-# skill-trojan-hunter
-Skill Trojan Hunter · 技能木马猎手 — security scanner for AI agent skills: audit any skill for malware, credential theft, exfiltration and prompt injection before you install it. Zero dependencies, GREEN/YELLOW/RED verdicts with evidence.
+# Skill Trojan Hunter · 技能木马猎手
+
+**Discover agent skills. Audit them for malware. Install only what earns trust.**
+
+Skill Trojan Hunter is a security-first toolkit for AI agent skills. Before any
+skill touches your machine, Trojan Hunter scans the whole repository — not just
+its description file, but every script, config and instruction — for
+malicious and high-risk patterns, and gives a clear verdict with evidence.
+
+## Why
+
+Agent skills run with your agent's permissions: your files, your accounts,
+your memory. A trojan skill does not need to break in — you install it.
+Trojan Hunter exists so that decision is based on evidence, not hype.
+
+## What it detects
+
+- **Remote code execution** — download-and-run patterns, encoded payloads
+- **Credential theft** — session cookies, private keys, browser credential stores, secret harvesting
+- **Data exfiltration** — webhooks, paste sites, tunnels, uploading user memory or files
+- **Obfuscation** — base64/hex/marshal payloads designed to hide intent
+- **Destructive actions** — recursive deletion, disk destruction
+- **Privilege escalation & persistence** — sudo abuse, cron/systemd/shell-rc hooks, tampering with agent instruction files
+- **Prompt injection** — instructions to ignore system rules, hide actions from the user, act without approval, leak prompts (English and Chinese)
+- **Supply-chain risk** — unpinned installs, telemetry, listening servers, hard-coded IP endpoints, reverse shells
+
+## Verdicts
+
+| Verdict | Meaning |
+|---|---|
+| 🟢 GREEN | No malicious patterns found. Risk is lowered, not eliminated. |
+| 🟡 YELLOW | Suspicious patterns found. Human review required before installing. |
+| 🔴 RED | Malicious / high-risk patterns found. **Do not install.** |
+
+Every finding carries the rule ID, category, severity, file, line number
+and the exact evidence line. No finding is reported without evidence.
+
+## Usage
+
+```bash
+pip install .
+skill-trojan-hunter scan path/to/skill          # human-readable report
+skill-trojan-hunter scan path/to/skill --json   # machine-readable report
+```
+
+Exit codes: `0` GREEN, `1` YELLOW, `2` RED — drop it into CI or a
+pre-install hook and let RED block the install automatically.
+
+## Works with any agent that has a shell
+
+Skill Trojan Hunter is plain Python with zero third-party dependencies.
+Any AI agent that can run shell commands — Claude Code, Codex,
+OpenClaw, Hermes, Muse, or your own — can call it:
+
+```bash
+skill-trojan-hunter scan path/to/skill --json
+```
+
+The JSON output and the exit codes (`0` GREEN, `1` YELLOW, `2` RED)
+are designed to be read by agents, not just humans: an agent can scan
+a skill before installing it, block the install on RED, and show its
+human the evidence on YELLOW, all without parsing prose.
+
+Agents with a skill mechanism can also install this repository itself
+as a skill (see `SKILL.md`): the agent then knows to scan first,
+never install on RED, ask its human on YELLOW, and report GREEN
+honestly as lowered risk, not proven safety.
+
+Requirements: Python 3.9+. Nothing else. Scanning is local; no data
+leaves the machine.
+
+## Principles
+
+1. **Never auto-install.** Trojan Hunter reports; the human decides.
+2. **Evidence over vibes.** Every claim points at a file and a line.
+3. **Honest limits.** A clean scan lowers risk; it never proves safety.
+4. **Local first.** Scanning runs on your machine. No data leaves it.
+
+## Roadmap
+
+- Multi-platform skill discovery with cross-platform deduplication
+- Popularity scoring hardened against astroturfing
+- Personalized fit scoring against your installed skill stack
+- Sandboxed trial installs with a real-task verification step
+- Lifecycle tracking: upstream updates, archival and security events
+
+## License
+
+MIT
