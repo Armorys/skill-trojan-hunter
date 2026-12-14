@@ -97,3 +97,7 @@ leaves the machine.
 ## 📄 License
 
 MIT
+
+---
+
+<sub>Keywords: AI agent skill security scanner · agent skills malware audit · prompt injection detection · supply-chain security for AI agents · Claude Code skills · Codex skills · OpenClaw skills · SKILL.md scanner · 技能木马检测 · AI 技能安全审计 · 提示词注入检测</sub>
