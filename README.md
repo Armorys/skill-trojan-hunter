@@ -6,7 +6,7 @@
   <img src="assets/logo-light.png" alt="Skill Trojan Hunter — the hunter eye" width="180">
 </picture>
 
-# Skill Trojan Hunter · 技能木马猎手
+# Skill Trojan Hunter
 
 **Audit agent skills for malware. Install only what earns trust.**
 
